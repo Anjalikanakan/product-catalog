@@ -1,0 +1,35 @@
+@use '../../styles/variables' as v;
+@use '../../styles/mixins' as m;
+
+.pageHeading {
+  margin-bottom: v.$space-6;
+}
+
+.subheading {
+  color: v.$color-gray-600;
+  margin: 0;
+}
+
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: v.$space-3;
+  margin-bottom: v.$space-4;
+
+  @include m.respond-from(sm) {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+.selects {
+  display: flex;
+  gap: v.$space-3;
+  flex-wrap: wrap;
+}
+
+.resultCount {
+  color: v.$color-gray-500;
+  font-size: v.$font-size-sm;
+  margin: 0 0 v.$space-4 0;
+}

@@ -1,0 +1,89 @@
+@use '../../styles/variables' as v;
+@use '../../styles/mixins' as m;
+
+.skeletonGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: v.$space-4;
+  list-style: none;
+
+  @include m.respond-from(sm) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @include m.respond-from(lg) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: v.$space-6;
+  }
+}
+
+.skeletonCard {
+  @include m.card-surface;
+  padding: v.$space-4;
+  display: flex;
+  flex-direction: column;
+  gap: v.$space-2;
+}
+
+.skeletonImage {
+  aspect-ratio: 1 / 1;
+  border-radius: v.$radius-md;
+  margin-bottom: v.$space-2;
+}
+
+.skeletonImage,
+.skeletonLine {
+  background: linear-gradient(90deg, v.$color-gray-100 25%, v.$color-gray-200 37%, v.$color-gray-100 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease infinite;
+  border-radius: v.$radius-sm;
+}
+
+.skeletonLine {
+  height: 12px;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeletonImage,
+  .skeletonLine {
+    animation: none;
+  }
+}
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: v.$space-2;
+  padding: v.$space-16 v.$space-4;
+  color: v.$color-gray-600;
+}
+
+.stateIcon {
+  color: v.$color-gray-400;
+  margin-bottom: v.$space-2;
+
+  &[data-tone='error'] {
+    color: v.$color-danger-600;
+  }
+}
+
+.stateTitle {
+  font-size: v.$font-size-lg;
+  color: v.$color-gray-900;
+  margin: 0;
+}
+
+.stateDescription {
+  max-width: 420px;
+  margin: 0 0 v.$space-2 0;
+}

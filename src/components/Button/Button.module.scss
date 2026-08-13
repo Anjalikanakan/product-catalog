@@ -1,0 +1,96 @@
+@use '../../styles/variables' as v;
+@use '../../styles/mixins' as m;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: v.$space-2;
+  font-weight: 600;
+  border-radius: v.$radius-md;
+  border: 1px solid transparent;
+  cursor: pointer;
+  @include m.motion-safe-transition(background-color v.$transition-fast, border-color v.$transition-fast, color v.$transition-fast, transform v.$transition-fast);
+  white-space: nowrap;
+
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}
+
+.sm {
+  padding: v.$space-2 v.$space-3;
+  font-size: v.$font-size-sm;
+}
+
+.md {
+  padding: v.$space-3 v.$space-5;
+  font-size: v.$font-size-base;
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.primary {
+  background: v.$color-primary-700;
+  color: v.$color-white;
+
+  &:hover:not(:disabled) {
+    background: v.$color-primary-800;
+  }
+}
+
+.secondary {
+  background: v.$color-white;
+  color: v.$color-gray-900;
+  border-color: v.$color-border-strong;
+
+  &:hover:not(:disabled) {
+    background: v.$color-gray-50;
+    border-color: v.$color-gray-400;
+  }
+}
+
+.danger {
+  background: v.$color-danger-600;
+  color: v.$color-white;
+
+  &:hover:not(:disabled) {
+    background: v.$color-danger-700;
+  }
+}
+
+.ghost {
+  background: transparent;
+  color: v.$color-gray-700;
+
+  &:hover:not(:disabled) {
+    background: v.$color-gray-100;
+  }
+}
+
+.spinner {
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  flex-shrink: 0;
+}
+
+.loadingLabel {
+  opacity: 0.9;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

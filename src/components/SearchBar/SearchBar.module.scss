@@ -1,0 +1,41 @@
+@use '../../styles/variables' as v;
+@use '../../styles/mixins' as m;
+
+.wrapper {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.icon {
+  position: absolute;
+  left: v.$space-3;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  color: v.$color-gray-400;
+  pointer-events: none;
+}
+
+.input {
+  width: 100%;
+  padding: v.$space-3 v.$space-3 v.$space-3 v.$space-10;
+  border-radius: v.$radius-md;
+  border: 1px solid v.$color-border-strong;
+  background: v.$color-white;
+  color: v.$color-gray-900;
+  @include m.motion-safe-transition(border-color v.$transition-fast);
+
+  &::placeholder {
+    color: v.$color-gray-400;
+  }
+
+  &:hover {
+    border-color: v.$color-gray-400;
+  }
+
+  &:focus-visible {
+    border-color: v.$color-primary-500;
+  }
+}

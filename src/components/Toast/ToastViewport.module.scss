@@ -1,0 +1,79 @@
+@use '../../styles/variables' as v;
+@use '../../styles/mixins' as m;
+
+.viewport {
+  position: fixed;
+  bottom: v.$space-4;
+  right: v.$space-4;
+  left: v.$space-4;
+  z-index: v.$z-toast;
+  display: flex;
+  flex-direction: column;
+  gap: v.$space-2;
+  align-items: flex-end;
+  pointer-events: none;
+
+  @include m.respond-from(sm) {
+    left: auto;
+    max-width: 380px;
+  }
+}
+
+.toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: v.$space-3;
+  width: 100%;
+  padding: v.$space-3 v.$space-4;
+  border-radius: v.$radius-md;
+  box-shadow: v.$shadow-lg;
+  border: 1px solid transparent;
+  @include m.motion-safe-transition(transform v.$transition-base, opacity v.$transition-base);
+  animation: slide-in v.$transition-base ease-out;
+}
+
+.text {
+  margin: 0;
+  font-size: v.$font-size-sm;
+  font-weight: 600;
+}
+
+.dismiss {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: v.$font-size-lg;
+  line-height: 1;
+  color: inherit;
+  padding: 0 v.$space-1;
+}
+
+.success {
+  background: v.$color-success-50;
+  border-color: v.$color-success-600;
+  color: v.$color-success-700;
+}
+
+.error {
+  background: v.$color-danger-50;
+  border-color: v.$color-danger-600;
+  color: v.$color-danger-700;
+}
+
+.info {
+  background: v.$color-primary-50;
+  border-color: v.$color-primary-600;
+  color: v.$color-primary-700;
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

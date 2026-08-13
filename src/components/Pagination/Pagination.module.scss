@@ -1,0 +1,50 @@
+@use '../../styles/variables' as v;
+@use '../../styles/mixins' as m;
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: v.$space-3;
+  margin-top: v.$space-8;
+  flex-wrap: wrap;
+}
+
+.list {
+  display: flex;
+  gap: v.$space-1;
+  list-style: none;
+}
+
+.pageButton {
+  min-width: 36px;
+  height: 36px;
+  padding-inline: v.$space-2;
+  border-radius: v.$radius-md;
+  border: 1px solid transparent;
+  background: transparent;
+  color: v.$color-gray-700;
+  font-weight: 600;
+  cursor: pointer;
+  @include m.motion-safe-transition(background-color v.$transition-fast, color v.$transition-fast);
+
+  &:hover {
+    background: v.$color-gray-100;
+  }
+}
+
+.pageButtonActive {
+  background: v.$color-primary-700;
+  color: v.$color-white;
+
+  &:hover {
+    background: v.$color-primary-800;
+  }
+}
+
+.ellipsis {
+  display: flex;
+  align-items: center;
+  color: v.$color-gray-400;
+  padding-inline: v.$space-1;
+}

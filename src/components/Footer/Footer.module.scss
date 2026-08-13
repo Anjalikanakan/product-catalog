@@ -1,0 +1,14 @@
+@use '../../styles/variables' as v;
+
+.footer {
+  border-top: 1px solid v.$color-border;
+  padding-block: v.$space-6;
+  margin-top: v.$space-12;
+}
+
+.text {
+  margin: 0;
+  color: v.$color-gray-600;
+  font-size: v.$font-size-sm;
+  text-align: center;
+}

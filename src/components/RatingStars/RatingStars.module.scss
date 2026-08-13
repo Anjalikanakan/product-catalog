@@ -1,0 +1,43 @@
+@use '../../styles/variables' as v;
+
+.wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: v.$space-2;
+
+  &[data-size='sm'] {
+    font-size: v.$font-size-xs;
+  }
+
+  &[data-size='md'] {
+    font-size: v.$font-size-sm;
+  }
+}
+
+.stars {
+  display: inline-flex;
+  line-height: 1;
+}
+
+.starTrack {
+  position: relative;
+  display: inline-block;
+  width: 1em;
+}
+
+.starBase {
+  color: v.$color-gray-300;
+}
+
+.starFillClip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: v.$color-star;
+  white-space: nowrap;
+}
+
+.value {
+  font-weight: 700;
+  color: v.$color-gray-700;
+}

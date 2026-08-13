@@ -1,0 +1,231 @@
+@use '../../styles/variables' as v;
+@use '../../styles/mixins' as m;
+
+.wrapper {
+  max-width: 1100px;
+  margin-inline: auto;
+}
+
+.backLink {
+  display: inline-block;
+  margin-bottom: v.$space-6;
+  font-weight: 600;
+  font-size: v.$font-size-sm;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: v.$space-8;
+
+  @include m.respond-from(md) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: v.$space-3;
+}
+
+.mainImageWrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: v.$color-gray-100;
+  border-radius: v.$radius-lg;
+  overflow: hidden;
+}
+
+.mainImage {
+  object-fit: contain;
+}
+
+.thumbRow {
+  display: flex;
+  gap: v.$space-2;
+  overflow-x: auto;
+}
+
+.thumbButton {
+  position: relative;
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: v.$radius-md;
+  border: 2px solid v.$color-border;
+  background: v.$color-gray-100;
+  overflow: hidden;
+  cursor: pointer;
+  padding: 0;
+
+  &[data-active='true'] {
+    border-color: v.$color-primary-600;
+  }
+}
+
+.thumbImage {
+  object-fit: cover;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+}
+
+.category {
+  font-size: v.$font-size-xs;
+  font-weight: 700;
+  color: v.$color-primary-700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: v.$space-2;
+}
+
+.title {
+  font-size: v.$font-size-2xl;
+  margin-bottom: v.$space-3;
+}
+
+.ratingRow {
+  display: flex;
+  align-items: center;
+  gap: v.$space-4;
+  margin-bottom: v.$space-4;
+  flex-wrap: wrap;
+}
+
+.stock {
+  font-size: v.$font-size-sm;
+  font-weight: 600;
+  color: v.$color-success-700;
+
+  &[data-low='true'] {
+    color: v.$color-warning-700;
+  }
+
+  &[data-out='true'] {
+    color: v.$color-danger-600;
+  }
+}
+
+.price {
+  font-size: v.$font-size-2xl;
+  font-weight: 800;
+  color: v.$color-gray-900;
+  margin-bottom: v.$space-4;
+  display: flex;
+  align-items: baseline;
+  gap: v.$space-3;
+}
+
+.originalPrice {
+  font-size: v.$font-size-base;
+  font-weight: 500;
+  color: v.$color-gray-400;
+  text-decoration: line-through;
+}
+
+.description {
+  color: v.$color-gray-700;
+  line-height: 1.7;
+}
+
+.specList {
+  margin: v.$space-4 0 v.$space-6 0;
+  display: flex;
+  flex-direction: column;
+  gap: v.$space-2;
+}
+
+.specRow {
+  display: flex;
+  justify-content: space-between;
+  gap: v.$space-4;
+  padding-block: v.$space-2;
+  border-bottom: 1px solid v.$color-border;
+  font-size: v.$font-size-sm;
+
+  dt {
+    color: v.$color-gray-500;
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0;
+    color: v.$color-gray-900;
+    text-align: right;
+    font-weight: 600;
+  }
+}
+
+.actions {
+  display: flex;
+  gap: v.$space-3;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+.editLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: v.$space-3 v.$space-5;
+  border-radius: v.$radius-md;
+  border: 1px solid v.$color-border-strong;
+  background: v.$color-white;
+  color: v.$color-gray-900;
+  font-weight: 600;
+  text-decoration: none;
+  @include m.motion-safe-transition(background-color v.$transition-fast, border-color v.$transition-fast);
+
+  &:hover {
+    background: v.$color-gray-50;
+    border-color: v.$color-gray-400;
+    color: v.$color-gray-900;
+  }
+}
+
+.reviews {
+  margin-top: v.$space-12;
+  border-top: 1px solid v.$color-border;
+  padding-top: v.$space-8;
+}
+
+.reviewList {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: v.$space-4;
+  margin-top: v.$space-4;
+
+  @include m.respond-from(sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.reviewItem {
+  @include m.card-surface;
+  padding: v.$space-4;
+}
+
+.reviewHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: v.$space-2;
+  gap: v.$space-2;
+}
+
+.reviewerName {
+  font-weight: 700;
+  font-size: v.$font-size-sm;
+}
+
+.reviewComment {
+  margin: 0;
+  color: v.$color-gray-600;
+  font-size: v.$font-size-sm;
+  font-style: italic;
+}

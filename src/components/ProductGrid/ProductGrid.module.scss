@@ -1,0 +1,17 @@
+@use '../../styles/variables' as v;
+@use '../../styles/mixins' as m;
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: v.$space-4;
+
+  @include m.respond-from(sm) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @include m.respond-from(lg) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: v.$space-6;
+  }
+}
