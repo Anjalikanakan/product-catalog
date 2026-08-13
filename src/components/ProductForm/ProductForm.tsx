@@ -7,7 +7,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import type { Product } from '@/lib/types/product';
 import { productFormSchema, type ProductFormSchema } from '@/lib/utils/validation';
 import { createProduct, updateProduct } from '@/lib/api/products.service';
-import { useProductsStore } from '@/lib/context/products-store';
+import { LOCAL_ID_FLOOR, useProductsStore } from '@/lib/context/products-store';
 import { useToast } from '@/lib/context/toast-context';
 import { FormField } from '@/components/FormField/FormField';
 import { Button } from '@/components/Button/Button';
@@ -16,7 +16,6 @@ import styles from './ProductForm.module.scss';
 interface ProductFormProps {
   mode: 'create' | 'edit';
   product?: Product;
-  /** Existing category values, offered as suggestions rather than a hard enum. */
   categories: string[];
 }
 
@@ -33,14 +32,6 @@ function toDefaultValues(product?: Product): ProductFormSchema {
   };
 }
 
-/**
- * Shared Create / Edit form. Uses react-hook-form (uncontrolled inputs, so
- * keystrokes don't trigger a re-render of the whole form — a meaningful
- * performance win over naive controlled `useState`-per-field forms) with a
- * zod schema resolver for validation, satisfying the required-fields /
- * positive-price / 0-5-rating rules with accessible inline errors that
- * block submission until fixed.
- */
 export function ProductForm({ mode, product, categories }: ProductFormProps) {
   const router = useRouter();
   const { recordCreated, recordUpdated } = useProductsStore();
@@ -68,11 +59,15 @@ export function ProductForm({ mode, product, categories }: ProductFormProps) {
         const apiEcho = await createProduct(payload);
         const created = recordCreated(payload, apiEcho);
         showToast(`"${created.title}" was added to the catalog.`, 'success');
-        router.push(`/products/${created.id}`);
+        router.push('/');
       } else if (product) {
-        const apiEcho = await updateProduct(product.id, payload);
-        recordUpdated(product.id, payload);
-        showToast(`"${apiEcho.title ?? payload.title}" was updated.`, 'success');
+        if (product.id > LOCAL_ID_FLOOR) {
+          recordUpdated(product.id, payload);
+        } else {
+          await updateProduct(product.id, payload);
+          recordUpdated(product.id, payload);
+        }
+        showToast(`"${payload.title}" was updated.`, 'success');
         router.push(`/products/${product.id}`);
       }
     } catch {
@@ -106,7 +101,7 @@ export function ProductForm({ mode, product, categories }: ProductFormProps) {
           )}
         </FormField>
 
-        <FormField label="Rating (0–5)" error={errors.rating?.message} hint="Decimal values allowed, e.g. 4.5">
+        <FormField label="Rating (0–5)" error={errors.rating?.message}>
           {(fieldProps) => (
             <input {...fieldProps} className="input" type="number" step="0.1" min="0" max="5" {...register('rating')} />
           )}

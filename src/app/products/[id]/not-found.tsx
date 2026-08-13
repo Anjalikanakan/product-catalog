@@ -6,7 +6,7 @@ export default function ProductNotFound() {
     <EmptyState
       title="Product not found"
       description="The product you're looking for doesn't exist, or may have been removed."
-      action={<Link href="/">Back to catalog</Link>}
+      action={<Link href="/">Back to Products</Link>}
     />
   );
 }

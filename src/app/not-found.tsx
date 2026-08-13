@@ -6,7 +6,7 @@ export default function GlobalNotFound() {
     <EmptyState
       title="Page not found"
       description="The page you're looking for doesn't exist or may have moved."
-      action={<Link href="/">Back to catalog</Link>}
+      action={<Link href="/">Back to Products</Link>}
     />
   );
 }

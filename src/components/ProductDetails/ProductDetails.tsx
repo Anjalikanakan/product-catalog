@@ -36,7 +36,7 @@ export function ProductDetails({ id, serverProduct }: ProductDetailsProps) {
   return (
     <article className={styles.wrapper}>
       <Link href="/" className={styles.backLink}>
-        ← Back to catalog
+        ← Back to Products
       </Link>
 
       <div className={styles.layout}>

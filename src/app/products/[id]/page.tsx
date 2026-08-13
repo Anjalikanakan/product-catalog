@@ -45,14 +45,6 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   };
 }
 
-/**
- * Details page — Server Component. Validates the id shape server-side
- * (non-numeric or non-positive ids 404 immediately) then fetches the
- * product. Rendering itself is delegated to the client `ProductDetails`
- * component, which reconciles the server result with any local
- * create/edit/delete overlay before deciding whether to actually show a
- * 404 (see that file for why).
- */
 export default async function ProductPage({ params }: ProductPageProps) {
   const id = parseProductId(params.id);
   if (id === null) {
@@ -66,7 +58,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
       {product && (
         <script
           type="application/ld+json"
-          // eslint-disable-next-line react/no-danger
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               '@context': 'https://schema.org',

@@ -14,7 +14,7 @@ import type { Product, ProductFormValues } from '@/lib/types/product';
 
 const STORAGE_KEY = 'product-catalog:overlay:v1';
 /** Local ids start well above DummyJSON's ~194-product catalog to avoid collisions. */
-const LOCAL_ID_FLOOR = 100000;
+export const LOCAL_ID_FLOOR = 100000;
 
 interface OverlayState {
   created: Product[];
